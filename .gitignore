@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# local database and raw data lake (rebuild with `imip init` + `imip harvest all`)
+data/imip.sqlite*
+data/raw/

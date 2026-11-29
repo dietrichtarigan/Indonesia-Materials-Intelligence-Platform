@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "imip",
+      "runtimeExecutable": "C:\\code\\imip\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["-m", "imip.cli", "serve", "--port", "8002"],
+      "port": 8002
+    }
+  ]
+}

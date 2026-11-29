@@ -1,0 +1,92 @@
+# Registry of data sources. Every row in the database points at one of these.
+- id: badan_geologi_neraca
+  name: "Badan Geologi — Neraca Sumber Daya dan Cadangan Mineral, Batubara, dan Panas Bumi Indonesia 2026 (status 31 Des 2025)"
+  kind: geology
+  url: https://geologi.esdm.go.id
+  access: "Annual PDF; tables to be extracted"
+  license: "Government publication"
+  notes: "Primary national baseline. Figures not yet imported: resource rows below are placeholders with status pending_import."
+- id: georima
+  name: GeoRIMA (Badan Geologi)
+  kind: geology
+  url: https://georima.esdm.go.id
+  access: "Web portal, PDF reports"
+  license: "Government publication"
+  notes: "Investigation reports and mineral potential."
+- id: geomap
+  name: GeoMap — Pusat Survei Geologi
+  kind: geology
+  url: https://geologi.esdm.go.id/geomap
+  access: "SHP 1:100k and raster downloads"
+  license: "Government publication"
+  notes: "544 vector SHP sheets and 4,756 raster maps per PSG documentation. Deposit points here are regional centroids until polygons are imported."
+- id: momi
+  name: MOMI — Minerba One Map Indonesia
+  kind: geology
+  url: https://momi.minerba.esdm.go.id
+  access: "ArcGIS REST; much of it requires credentials"
+  license: "Government"
+  notes: "Supplementary only; not a dependency of the MVP."
+- id: usgs
+  name: USGS National Minerals Information Center
+  kind: geology
+  url: https://www.usgs.gov/centers/national-minerals-information-center/asia-and-pacific
+  access: "Mineral Commodity Summaries, Minerals Yearbook (Indonesia chapter)"
+  license: "US public domain"
+  notes: "Cross-check for production figures. Production, resources and reserves are kept as separate categories."
+- id: jarvis
+  name: JARVIS-DFT (NIST) via OPTIMADE
+  kind: materials
+  url: https://jarvis.nist.gov/optimade/jarvisdft/v1/
+  access: "OPTIMADE REST, no key"
+  license: "NIST public data"
+  notes: "OptB88vdW and TBmBJ band gaps; includes 2D monolayers."
+- id: materials_project
+  name: Materials Project via OPTIMADE (+ native API with MP_API_KEY)
+  kind: materials
+  url: https://optimade.materialsproject.org/v1/
+  access: "OPTIMADE REST, no key; native mp-api needs a key"
+  license: "CC BY 4.0"
+  notes: "Hull energies via OPTIMADE; band gaps and magnetism need the native API."
+- id: oqmd
+  name: OQMD via OPTIMADE
+  kind: materials
+  url: https://oqmd.org/optimade/
+  access: "OPTIMADE REST, no key"
+  license: "CC BY 4.0"
+  notes: "PBE (GGA/GGA+U) band gaps and stability."
+- id: cod
+  name: Crystallography Open Database
+  kind: materials
+  url: https://www.crystallography.net/cod/
+  access: "REST / CIF / bulk dump"
+  license: "CC0"
+  notes: "Experimental structures. Connector planned (its OPTIMADE endpoint returned HTTP 501 on 2026-11-30)."
+- id: openalex
+  name: OpenAlex
+  kind: literature
+  url: https://api.openalex.org
+  access: "REST; free key recommended (OPENALEX_API_KEY)"
+  license: "CC0 (metadata only)"
+  notes: "Counts measure research activity, not feasibility. Full texts are not downloaded."
+- id: ceder_synthesis
+  name: Ceder Group solution-synthesis dataset (35,675 recipes)
+  kind: synthesis
+  url: https://github.com/CederGroupHub/text-mined-solution-synthesis_public
+  access: "JSON dataset"
+  license: "See repository"
+  notes: "Solution-based inorganic synthesis only. Connector planned (stage 3)."
+- id: ord
+  name: Open Reaction Database
+  kind: synthesis
+  url: https://github.com/open-reaction-database/ord-data
+  access: "Protocol buffers / Parquet via ord-schema"
+  license: "CC BY-SA 4.0"
+  notes: "General chemical reactions, not thin-film recipes. Connector planned (stage 3)."
+- id: imip_curation
+  name: IMIP curation (this repository)
+  kind: curation
+  url: https://github.com/dietrichtarigan/Indonesia-Materials-Intelligence-Platform
+  access: "YAML in imip/seed"
+  license: "Repository licence"
+  notes: "Candidate pathways written by hand. Every such link starts as a hypothesis."

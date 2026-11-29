@@ -1,0 +1,149 @@
+# Hulu: geological resources for the two MVP vertical slices.
+#
+# Coordinates are regional centroids for the map, not deposit outlines (location_precision says so).
+# No tonnage or grade is typed in by hand: resource rows are placeholders (status pending_import) that point at the
+# table in the Neraca 2026 they must be filled from. Keep category (resource / reserve / production) and basis
+# (ore / concentrate / contained metal / refined metal) separate when importing.
+
+deposits:
+  - {id: DEP-SN-BANGKA, name: "Bangka tin placers (onshore and offshore)", province: "Kepulauan Bangka Belitung",
+     lat: -2.10, lon: 106.10, deposit_type: "Alluvial and marine placer (Southeast Asian Tin Belt granites)",
+     commodities: [tin, monazite, xenotime, zircon], minerals: [MIN-CASSITERITE, MIN-MONAZITE, MIN-XENOTIME], slice: sn,
+     source: badan_geologi_neraca, notes: "REE phosphates occur as heavy-mineral by-products of tin placers."}
+  - {id: DEP-SN-BELITUNG, name: "Belitung tin placers", province: "Kepulauan Bangka Belitung",
+     lat: -2.87, lon: 107.95, deposit_type: "Alluvial and marine placer; primary greisen/vein sources",
+     commodities: [tin, monazite], minerals: [MIN-CASSITERITE, MIN-MONAZITE], slice: sn, source: badan_geologi_neraca}
+  - {id: DEP-SN-RIAU, name: "Karimun–Kundur–Singkep tin field", province: "Kepulauan Riau",
+     lat: -0.50, lon: 104.45, deposit_type: "Placer and primary tin (tin belt continuation)",
+     commodities: [tin], minerals: [MIN-CASSITERITE], slice: sn, source: badan_geologi_neraca}
+
+  - {id: DEP-NI-SOROWAKO, name: "Sorowako laterite district", province: "Sulawesi Selatan (Luwu Timur)",
+     lat: -2.53, lon: 121.36, deposit_type: "Ni-Co laterite on ultramafic rocks (limonite and saprolite zones)",
+     commodities: [nickel, cobalt], minerals: [MIN-GOETHITE, MIN-GARNIERITE, MIN-ASBOLANE], slice: nico, source: badan_geologi_neraca}
+  - {id: DEP-NI-MOROWALI, name: "Morowali laterite district", province: "Sulawesi Tengah",
+     lat: -2.80, lon: 122.10, deposit_type: "Ni-Co laterite on ultramafic rocks",
+     commodities: [nickel, cobalt], minerals: [MIN-GOETHITE, MIN-GARNIERITE, MIN-ASBOLANE], slice: nico, source: badan_geologi_neraca}
+  - {id: DEP-NI-POMALAA, name: "Pomalaa–Kolaka laterite district", province: "Sulawesi Tenggara",
+     lat: -4.18, lon: 121.65, deposit_type: "Ni-Co laterite on ultramafic rocks",
+     commodities: [nickel, cobalt], minerals: [MIN-GOETHITE, MIN-GARNIERITE], slice: nico, source: badan_geologi_neraca}
+  - {id: DEP-NI-WEDA, name: "Weda Bay laterite district", province: "Maluku Utara (Halmahera)",
+     lat: 0.45, lon: 127.90, deposit_type: "Ni-Co laterite on ultramafic rocks",
+     commodities: [nickel, cobalt], minerals: [MIN-GOETHITE, MIN-GARNIERITE, MIN-ASBOLANE], slice: nico, source: badan_geologi_neraca}
+  - {id: DEP-NI-OBI, name: "Obi Island laterite district", province: "Maluku Utara",
+     lat: -1.50, lon: 127.60, deposit_type: "Ni-Co laterite on ultramafic rocks",
+     commodities: [nickel, cobalt], minerals: [MIN-GOETHITE, MIN-GARNIERITE, MIN-ASBOLANE], slice: nico, source: badan_geologi_neraca}
+  - {id: DEP-NI-GAG, name: "Gag Island laterite", province: "Papua Barat Daya (Raja Ampat)",
+     lat: -0.40, lon: 129.90, deposit_type: "Ni-Co laterite on ultramafic rocks",
+     commodities: [nickel, cobalt], minerals: [MIN-GOETHITE, MIN-GARNIERITE], slice: nico, source: badan_geologi_neraca}
+  - {id: DEP-FE-JAWA-SELATAN, name: "South Java iron sands", province: "Jawa Tengah / DI Yogyakarta (south coast)",
+     lat: -7.85, lon: 110.10, deposit_type: "Coastal titanomagnetite placer",
+     commodities: [iron, titanium], minerals: [MIN-TITANOMAGNETITE], slice: nico, source: badan_geologi_neraca,
+     notes: "Iron source for ferrites (NiFe2O4, CoFe2O4). Laterite limonite is also Fe-rich."}
+
+resources:
+  # One placeholder per deposit and main commodity. Fill quantity/grade/year from Neraca 2026; keep basis = ore
+  # unless the table states contained metal.
+  - {deposit_id: DEP-SN-BANGKA, commodity: tin, category: resource, basis: ore, source: badan_geologi_neraca,
+     source_ref: "Neraca 2026 — timah, Kep. Bangka Belitung"}
+  - {deposit_id: DEP-SN-BANGKA, commodity: tin, category: reserve, basis: ore, source: badan_geologi_neraca,
+     source_ref: "Neraca 2026 — timah, Kep. Bangka Belitung"}
+  - {deposit_id: DEP-SN-BELITUNG, commodity: tin, category: resource, basis: ore, source: badan_geologi_neraca,
+     source_ref: "Neraca 2026 — timah, Kep. Bangka Belitung"}
+  - {deposit_id: DEP-SN-RIAU, commodity: tin, category: resource, basis: ore, source: badan_geologi_neraca,
+     source_ref: "Neraca 2026 — timah, Kep. Riau"}
+  - {deposit_id: DEP-SN-BANGKA, commodity: monazite, category: resource, basis: concentrate, source: badan_geologi_neraca,
+     source_ref: "Neraca 2026 — monasit"}
+  - {deposit_id: DEP-NI-SOROWAKO, commodity: nickel, category: resource, basis: ore, source: badan_geologi_neraca,
+     source_ref: "Neraca 2026 — nikel, Sulawesi Selatan"}
+  - {deposit_id: DEP-NI-MOROWALI, commodity: nickel, category: resource, basis: ore, source: badan_geologi_neraca,
+     source_ref: "Neraca 2026 — nikel, Sulawesi Tengah"}
+  - {deposit_id: DEP-NI-POMALAA, commodity: nickel, category: resource, basis: ore, source: badan_geologi_neraca,
+     source_ref: "Neraca 2026 — nikel, Sulawesi Tenggara"}
+  - {deposit_id: DEP-NI-WEDA, commodity: nickel, category: resource, basis: ore, source: badan_geologi_neraca,
+     source_ref: "Neraca 2026 — nikel, Maluku Utara"}
+  - {deposit_id: DEP-NI-OBI, commodity: cobalt, category: resource, basis: ore, source: badan_geologi_neraca,
+     source_ref: "Neraca 2026 — kobalt, Maluku Utara"}
+  - {deposit_id: DEP-NI-GAG, commodity: nickel, category: resource, basis: ore, source: badan_geologi_neraca,
+     source_ref: "Neraca 2026 — nikel, Papua Barat Daya"}
+  - {deposit_id: DEP-FE-JAWA-SELATAN, commodity: iron sand, category: resource, basis: ore, source: badan_geologi_neraca,
+     source_ref: "Neraca 2026 — pasir besi"}
+
+minerals:
+  - {id: MIN-CASSITERITE, name: Cassiterite, formula: SnO2, elements: [Sn], note: "Tin ore mineral; a mineral species, not the same entity as synthetic SnO2 films."}
+  - {id: MIN-MONAZITE, name: Monazite, formula: "(Ce,La,Nd,Th)PO4", elements: [Ce, La, Nd], note: "Contains Th; radioactivity governs processing."}
+  - {id: MIN-XENOTIME, name: Xenotime, formula: YPO4, elements: [Y], note: "Heavy-REE phosphate."}
+  - {id: MIN-GOETHITE, name: "Goethite (limonite zone)", formula: "FeO(OH)", elements: [Fe, Ni], note: "Ni substitutes in goethite; the HPAL feed."}
+  - {id: MIN-GARNIERITE, name: "Garnierite (saprolite zone)", formula: "(Ni,Mg)3Si2O5(OH)4", elements: [Ni], note: "Hydrous Ni-Mg silicates; RKEF/NPI feed."}
+  - {id: MIN-ASBOLANE, name: "Asbolane / Mn oxyhydroxides", formula: "(Co,Ni)Mn oxyhydroxide", elements: [Co, Ni], note: "Main Co host in laterite."}
+  - {id: MIN-TITANOMAGNETITE, name: Titanomagnetite, formula: "Fe3-xTixO4", elements: [Fe], note: "Iron-sand mineral."}
+
+elements:
+  # supply_status: domestic_geological_record | needs_verification | reagent_not_constrained
+  # "domestic_geological_record" means the commodity is listed in national geological records. It is not a statement
+  # about extraction capacity, purity, or availability to a laboratory.
+  - {symbol: Sn, name: Tin, z: 50, mass: 118.71, supply_status: domestic_geological_record, supply_source: "badan_geologi_neraca; usgs",
+     supply_note: "Major producer of mined and refined tin. Electronic-grade (4N–5N) supply not verified."}
+  - {symbol: Ni, name: Nickel, z: 28, mass: 58.693, supply_status: domestic_geological_record, supply_source: "badan_geologi_neraca; usgs",
+     supply_note: "Laterite ore; NPI, ferronickel, matte and MHP intermediates. Precursor purity for functional oxides not verified."}
+  - {symbol: Co, name: Cobalt, z: 27, mass: 58.933, supply_status: domestic_geological_record, supply_source: "badan_geologi_neraca; usgs",
+     supply_note: "By-product of laterite processing (reports to MHP)."}
+  - {symbol: Fe, name: Iron, z: 26, mass: 55.845, supply_status: domestic_geological_record, supply_source: badan_geologi_neraca,
+     supply_note: "Iron sand and laterite limonite. High-purity oxide/nitrate precursors not verified."}
+  - {symbol: Ce, name: Cerium, z: 58, mass: 140.12, supply_status: domestic_geological_record, supply_source: badan_geologi_neraca,
+     supply_note: "In monazite. No domestic REE separation verified."}
+  - {symbol: La, name: Lanthanum, z: 57, mass: 138.91, supply_status: domestic_geological_record, supply_source: badan_geologi_neraca,
+     supply_note: "In monazite. No domestic REE separation verified."}
+  - {symbol: Nd, name: Neodymium, z: 60, mass: 144.24, supply_status: domestic_geological_record, supply_source: badan_geologi_neraca,
+     supply_note: "In monazite. No domestic REE separation verified."}
+  - {symbol: Y, name: Yttrium, z: 39, mass: 88.906, supply_status: domestic_geological_record, supply_source: badan_geologi_neraca,
+     supply_note: "In xenotime."}
+  - {symbol: Se, name: Selenium, z: 34, mass: 78.971, supply_status: needs_verification,
+     supply_note: "Usually a by-product of copper refining; domestic recovery not verified."}
+  - {symbol: Ga, name: Gallium, z: 31, mass: 69.723, supply_status: needs_verification,
+     supply_note: "Usually a by-product of alumina (bauxite) or zinc refining; domestic recovery not verified."}
+  - {symbol: Te, name: Tellurium, z: 52, mass: 127.60, supply_status: needs_verification,
+     supply_note: "Usually a by-product of copper anode slimes; domestic recovery not verified."}
+  - {symbol: O, name: Oxygen, z: 8, mass: 15.999, supply_status: reagent_not_constrained, supply_note: "Air / water / oxidising atmosphere."}
+  - {symbol: S, name: Sulfur, z: 16, mass: 32.06, supply_status: reagent_not_constrained, supply_note: "Reagent (S, H2S, thiourea); not treated as a constraint in the MVP."}
+
+chain_stages:
+  # Domestic capability along Ore -> Concentrate -> Refined precursor -> Crystal -> Properties -> Device.
+  # Global literature is not domestic capability; it is shown separately.
+  - {slice: sn, element: Sn, stage: ore, status: evidence_found, source: "badan_geologi_neraca; usgs",
+     note: "Tin resources and reserves listed in the national balance; mine production reported by USGS."}
+  - {slice: sn, element: Sn, stage: concentrate, status: evidence_found, source: usgs,
+     note: "Cassiterite concentrate produced from placers (USGS Minerals Yearbook, Indonesia)."}
+  - {slice: sn, element: Sn, stage: refined_precursor, status: partial, source: usgs,
+     note: "Refined tin metal is produced domestically. Electronic-grade metal, SnCl4/SnCl2 and SnO2 targets: no evidence yet."}
+  - {slice: sn, element: Sn, stage: crystal, status: not_assessed, source: "", note: "No record of domestic SnO2/SnS2/SnSe crystal or film production in the database."}
+  - {slice: sn, element: Sn, stage: functional_properties, status: not_assessed, source: "", note: "Global DFT and literature available; no domestic characterisation records yet."}
+  - {slice: sn, element: Sn, stage: device, status: not_assessed, source: "", note: "No domestic device records yet."}
+
+  - {slice: nico, element: Ni, stage: ore, status: evidence_found, source: "badan_geologi_neraca; usgs",
+     note: "Laterite resources and reserves in the national balance; largest mine producer per USGS."}
+  - {slice: nico, element: Ni, stage: concentrate, status: evidence_found, source: usgs,
+     note: "Intermediates (NPI, ferronickel, matte, MHP) produced domestically (USGS Minerals Yearbook)."}
+  - {slice: nico, element: Ni, stage: refined_precursor, status: partial, source: "industry reports (verify)",
+     note: "Nickel sulfate from HPAL reported; purity for functional-oxide synthesis not verified."}
+  - {slice: nico, element: Ni, stage: crystal, status: not_assessed, source: "", note: ""}
+  - {slice: nico, element: Ni, stage: functional_properties, status: not_assessed, source: "", note: ""}
+  - {slice: nico, element: Ni, stage: device, status: not_assessed, source: "", note: ""}
+
+  - {slice: nico, element: Co, stage: ore, status: evidence_found, source: badan_geologi_neraca,
+     note: "Cobalt listed with laterite deposits in the national balance."}
+  - {slice: nico, element: Co, stage: concentrate, status: partial, source: usgs, note: "Co reports to MHP from HPAL plants."}
+  - {slice: nico, element: Co, stage: refined_precursor, status: partial, source: "industry reports (verify)",
+     note: "Cobalt sulfate from HPAL reported; purity not verified."}
+  - {slice: nico, element: Co, stage: crystal, status: not_assessed, source: "", note: ""}
+  - {slice: nico, element: Co, stage: functional_properties, status: not_assessed, source: "", note: ""}
+  - {slice: nico, element: Co, stage: device, status: not_assessed, source: "", note: ""}
+
+  - {slice: nico, element: Fe, stage: ore, status: evidence_found, source: badan_geologi_neraca, note: "Iron sand and laterite iron listed."}
+  - {slice: nico, element: Fe, stage: concentrate, status: not_assessed, source: "", note: ""}
+  - {slice: nico, element: Fe, stage: refined_precursor, status: not_assessed, source: "", note: "High-purity Fe2O3 / Fe(NO3)3 not verified."}
+  - {slice: nico, element: Fe, stage: crystal, status: not_assessed, source: "", note: ""}
+  - {slice: nico, element: Fe, stage: functional_properties, status: not_assessed, source: "", note: ""}
+  - {slice: nico, element: Fe, stage: device, status: not_assessed, source: "", note: ""}
+
+  - {slice: frontier, element: Ga, stage: ore, status: not_assessed, source: "", note: "Needs supply-chain verification (by-product route)."}
+  - {slice: frontier, element: Te, stage: ore, status: not_assessed, source: "", note: "Needs supply-chain verification (by-product route)."}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121310">
+<title>IMIP</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3 27 9.5v13L16 29 5 22.5v-13Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M5 9.5 16 16l11-6.5M16 16v13" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="16" cy="16" r="3.2" fill="#c8743e"/></svg>
+      <div><b>IMIP</b><small>Indonesia Materials Intelligence</small></div></div>
+    <div class="tagline">From geological resource to functional material to device — every link with its evidence.</div>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="ws-label">WORKSPACE</div>
+    <nav id="nav"></nav>
+    <div class="data-card">
+      <div class="ws-label">EVIDENCE KEY</div>
+      <div class="small" style="display:grid;gap:5px">
+        <span class="ev geological_record">geological record</span><span class="ev computational">computational (DFT)</span>
+        <span class="ev experimental">experimental</span><span class="ev device_demo">device / verified</span>
+        <span class="ev literature_signal">literature signal</span><span class="ev hypothesis">hypothesis</span></div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section data-view="overview">
+      <div class="eyebrow"><span class="diamond"></span> 01 / EXECUTIVE SUMMARY</div>
+      <h1 class="title">Overview</h1>
+      <p class="lead">Two vertical slices — tin to semiconductors and optoelectronics, nickel–cobalt to magnetic and energy
+        materials — traced from ore to device, with what is proven kept apart from what is only plausible.</p>
+      <div class="note"><b>Reading rule.</b> A mineral in the ground is not a precursor, a precursor is not a crystal, and a paper count
+        is not domestic capability. Each step below carries its own evidence type; unknown is shown as unknown.</div>
+      <div class="panel"><div class="panel-h"><span class="dot"></span>Knowledge base<span class="tag">WHAT IS STORED</span></div>
+        <div id="ovKpis" class="kpi-row"></div></div>
+      <div class="grid2">
+        <div class="panel"><div class="panel-h"><span class="dot"></span>Domestic chain · Sn<span class="tag">ORE → DEVICE</span></div>
+          <div id="ovChainSn"></div></div>
+        <div class="panel"><div class="panel-h"><span class="dot"></span>Domestic chain · Ni–Co–Fe<span class="tag">ORE → DEVICE</span></div>
+          <div id="ovChainNi"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><div class="panel-h"><span class="dot"></span>Links by evidence<span class="tag">ALL VALUE-CHAIN EDGES</span></div>
+          <div id="ovEvidence" class="chart"></div></div>
+        <div class="panel"><div class="panel-h"><span class="dot"></span>Pipeline runs<span class="tag">PROVENANCE</span></div>
+          <div id="ovRuns" class="table-wrap"></div></div>
+      </div>
+    </section>
+
+    <section data-view="geology" class="hidden">
+      <div class="eyebrow"><span class="diamond"></span> 02 / HULU · GEOLOGICAL INTELLIGENCE</div>
+      <h1 class="title">Geology</h1>
+      <p class="lead">Deposit districts, their minerals and the resource tables they must be filled from. Points are regional
+        centroids until GeoMap / GeoRIMA polygons are imported.</p>
+      <div class="toolbar"><div class="seg" id="geoSeg"></div><span class="muted" id="geoMeta"></span></div>
+      <div class="grid2 wide-left">
+        <div class="panel"><div class="panel-h"><span class="dot"></span>Deposit districts<span class="tag">CLICK A POINT</span></div>
+          <div id="map"></div></div>
+        <div class="panel"><div class="panel-h"><span class="dot"></span><span id="depName">Pick a deposit</span><span class="tag" id="depTag"></span></div>
+          <div id="depDetail" class="pad muted">Click a point on the map or a row below.</div></div>
+      </div>
+      <div class="panel"><div class="panel-h"><span class="dot"></span>Resource ledger<span class="tag">CATEGORY AND BASIS KEPT SEPARATE</span></div>
+        <div id="resTable" class="table-wrap"></div>
+        <p class="foot">Rows are placeholders (<i>pending import</i>) pointing at the Neraca 2026 table they come from. Ore tonnage is never
+          added to metal tonnage, and resource, reserve and production are separate categories.</p></div>
+      <div class="panel"><div class="panel-h"><span class="dot"></span>Element supply evidence<span class="tag">GEOLOGICAL RECORD ≠ INDUSTRIAL SUPPLY</span></div>
+        <div id="elTable" class="table-wrap"></div></div>
+    </section>
+
+    <section data-view="chain" class="hidden">
+      <div class="eyebrow"><span class="diamond"></span> 03 / KNOWLEDGE GRAPH</div>
+      <h1 class="title">Value Chain</h1>
+      <p class="lead">Deposit → mineral → element → precursor → material → application. Click a node to follow its paths;
+        line weight on the last step is the number of papers on that link.</p>
+      <div class="toolbar"><div class="seg" id="vcSeg"></div><span class="muted" id="vcMeta"></span></div>
+      <div class="panel"><div class="panel-h"><span class="dot"></span>Graph<span class="tag">DASHED = HYPOTHESIS ONLY</span></div>
+        <div id="vc" class="vc-wrap"></div>
+        <div class="legend"><span class="ev geological_record">curated geology</span><span class="ev hypothesis">candidate (no evidence)</span>
+          <span class="ev literature_signal">papers exist (global)</span><span class="ev device_demo">human-verified</span></div></div>
+      <div class="panel"><div class="panel-h"><span class="dot"></span><span id="vcSel">Selection</span><span class="tag" id="vcSelTag"></span></div>
+        <div id="vcDetail" class="pad muted">Click a node.</div></div>
+    </section>
+
+    <section data-view="materials" class="hidden">
+      <div class="eyebrow"><span class="diamond"></span> 04 / TENGAH · CRYSTAL ENGINEERING</div>
+      <h1 class="title">Materials</h1>
+      <p class="lead">Every record for a formula from JARVIS, Materials Project and OQMD. Same formula is not the same crystal:
+        polymorphs stay separate, and every number is a DFT result with its functional.</p>
+      <div class="grid2 mats">
+        <div class="panel"><div class="panel-h"><span class="dot"></span>Target materials<span class="tag">10</span></div>
+          <div id="matList" class="mat-list"></div></div>
+        <div>
+          <div class="panel"><div class="panel-h"><span class="dot"></span><span id="matName">–</span><span class="tag" id="matTag"></span></div>
+            <div id="matHead" class="kpi-row"></div></div>
+          <div class="panel"><div class="panel-h"><span class="dot"></span>Stability vs band gap<span class="tag">COMPUTED · ONE DOT PER RECORD</span></div>
+            <div id="chMat" class="chart"></div>
+            <p class="foot">Energy above hull 0 = on the computed convex hull. Band gaps from PBE are typically underestimated; TBmBJ (JARVIS) is closer to
+              experiment. Compare within a method, not across.</p></div>
+          <div class="panel"><div class="panel-h"><span class="dot"></span>Records<span class="tag">SORTED BY STABILITY</span></div>
+            <div id="matRecs" class="table-wrap"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-view="feasibility" class="hidden">
+      <div class="eyebrow"><span class="diamond"></span> 05 / STRATEGY</div>
+      <h1 class="title">Feasibility</h1>
+      <p class="lead">For one target material: which inputs Indonesia has on record, how far each element's domestic chain is
+        documented, what the world already knows, and the gaps in between.</p>
+      <div class="toolbar"><select id="feSel" style="max-width:340px"></select><span class="muted">Domestic capability and global knowledge are shown apart.</span></div>
+      <div class="grid2">
+        <div class="panel"><div class="panel-h"><span class="dot"></span>Domestic input coverage<span class="tag">BY MASS · PRESENCE ONLY</span></div>
+          <div id="feCov" class="pad"></div></div>
+        <div class="panel"><div class="panel-h"><span class="dot"></span>Global research maturity<span class="tag">SUGGESTED · NOT ASSESSED</span></div>
+          <div id="feTrl" class="pad"></div></div>
+      </div>
+      <div class="panel"><div class="panel-h"><span class="dot"></span>Domestic chain per element<span class="tag">ORE → CONCENTRATE → PRECURSOR → CRYSTAL → PROPERTIES → DEVICE</span></div>
+        <div id="feChain"></div></div>
+      <div class="grid2">
+        <div class="panel"><div class="panel-h"><span class="dot"></span>Precursor routes<span class="tag">CANDIDATES</span></div>
+          <div id="fePre" class="table-wrap"></div></div>
+        <div class="panel"><div class="panel-h"><span class="dot"></span>Applications<span class="tag">PAPERS WORLDWIDE · INDONESIA</span></div>
+          <div id="feApp" class="table-wrap"></div></div>
+      </div>
+      <div class="panel"><div class="panel-h"><span class="dot"></span>Technology gaps<span class="tag">GENERATED FROM THE RECORDS ABOVE</span></div>
+        <div id="feGaps"></div></div>
+    </section>
+
+    <section data-view="research" class="hidden">
+      <div class="eyebrow"><span class="diamond"></span> 06 / HILIR · RESEARCH INTELLIGENCE</div>
+      <h1 class="title">Research</h1>
+      <p class="lead">Where the field is moving and how much of it involves Indonesian institutions. Counts are OpenAlex
+        title-and-abstract matches: activity, not quality.</p>
+      <div class="grid2 wide-left">
+        <div class="panel"><div class="panel-h"><span class="dot"></span>Publications per year<span class="tag" id="rsTag">CLICK A TOPIC</span></div>
+          <div id="chTopic" class="chart"></div></div>
+        <div class="panel"><div class="panel-h"><span class="dot"></span>Indonesia's share<span class="tag">WORKS WITH AN INDONESIAN AFFILIATION</span></div>
+          <div id="chShare" class="chart"></div></div>
+      </div>
+      <div class="panel"><div class="panel-h"><span class="dot"></span>Topic watchlist<span class="tag">GROWTH = LAST 3 FULL YEARS VS 3 BEFORE</span></div>
+        <div id="topicTable" class="table-wrap"></div></div>
+      <div class="panel"><div class="panel-h"><span class="dot"></span>Material → application links<span class="tag">WORLDWIDE · INDONESIA</span></div>
+        <div id="linkTable" class="table-wrap"></div></div>
+    </section>
+
+    <section data-view="evidence" class="hidden">
+      <div class="eyebrow"><span class="diamond"></span> 07 / VALIDATION</div>
+      <h1 class="title">Evidence</h1>
+      <p class="lead">Extracted assertions wait here until a person checks them against the source. Verifying one upgrades its
+        link in the graph; nothing unverified reaches the curated tables.</p>
+      <div class="toolbar"><div class="seg" id="evSeg"></div><span class="muted" id="evMeta"></span></div>
+      <div id="evList"></div>
+    </section>
+
+    <section data-view="sources" class="hidden">
+      <div class="eyebrow"><span class="diamond"></span> 08 / PROVENANCE</div>
+      <h1 class="title">Sources</h1>
+      <p class="lead">Every database the platform reads, what it is used for, how it is accessed, and what is still to be connected.</p>
+      <div class="panel"><div id="srcTable" class="table-wrap"></div></div>
+    </section>
+  </main>
+
+  <footer class="statusbar"><span class="dot"></span><span>SYSTEM</span><b>LOCAL</b><i></i>
+    <span>DFT RECORDS</span><b id="sbRec">–</b><i></i><span>PAPERS</span><b id="sbPub">–</b><i></i>
+    <span>PENDING REVIEW</span><b id="sbPend">–</b><span class="grow"></span><span id="sbVer"></span></footer>
+</div>
+<div id="tip" class="tip hidden"></div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="/charts.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

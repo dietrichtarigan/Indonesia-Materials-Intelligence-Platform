@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "imip"
+version = "0.1.0"
+description = "Indonesia Materials Intelligence Platform: evidence-backed geology-to-technology knowledge base (Sn and Ni-Co vertical slices)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.6",
+  "httpx>=0.27",
+  "pyyaml>=6.0",
+  "fastapi>=0.111",
+  "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+# Structure-level identity (StructureMatcher, spglib) and featurisation. Not needed for the MVP.
+materials = ["pymatgen>=2024.6", "matminer>=0.9", "mp-api>=0.41"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+imip = "imip.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["imip"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,148 @@
+# Tengah and hilir: precursors, target materials, applications and the candidate links between them.
+#
+# Every link written here starts as status=candidate, evidence_type=hypothesis. The literature pipeline adds the
+# number of papers on each material->application link (a research-activity signal, global, not domestic), and a
+# link becomes "verified" only when a human verifies a supporting record in the Evidence view.
+
+precursors:
+  - {id: PRE-SN-METAL, formula: Sn, name: "Refined tin metal", elements: [Sn], grade_required: "≥4N for sputter targets and electronic use",
+     domestic_status: partial, notes: "Refined tin produced domestically; electronic grade not verified."}
+  - {id: PRE-SNCL4, formula: "SnCl4·5H2O", name: "Tin(IV) chloride pentahydrate", elements: [Sn, Cl, H, O],
+     grade_required: "≥99.9% (sol-gel, spray pyrolysis); anhydrous SnCl4 for CVD/ALD", domestic_status: not_assessed}
+  - {id: PRE-SNCL2, formula: "SnCl2·2H2O", name: "Tin(II) chloride dihydrate", elements: [Sn, Cl, H, O],
+     grade_required: "≥99.9%", domestic_status: not_assessed}
+  - {id: PRE-SNO2-TARGET, formula: SnO2, name: "SnO2 ceramic sputter target", elements: [Sn, O],
+     grade_required: "≥4N, high density", domestic_status: not_assessed}
+  - {id: PRE-THIOUREA, formula: "CH4N2S", name: "Sulfur source (thiourea / S / H2S)", elements: [S], domestic_status: not_assessed,
+     notes: "Reagent."}
+  - {id: PRE-SE, formula: Se, name: "Selenium (shot/powder)", elements: [Se], grade_required: "≥5N for crystal growth", domestic_status: needs_verification}
+  - {id: PRE-MHP, formula: "(Ni,Co)(OH)2", name: "Mixed hydroxide precipitate (HPAL intermediate)", elements: [Ni, Co],
+     domestic_status: partial, notes: "Intermediate, not a synthesis precursor; refined to sulfates."}
+  - {id: PRE-NISO4, formula: "NiSO4·6H2O", name: "Nickel sulfate hexahydrate", elements: [Ni, S, O, H],
+     grade_required: "Battery grade ≠ electronic grade; impurity spec per application", domestic_status: partial}
+  - {id: PRE-NINO3, formula: "Ni(NO3)2·6H2O", name: "Nickel nitrate hexahydrate", elements: [Ni, N, O, H], grade_required: "≥99.9%", domestic_status: not_assessed}
+  - {id: PRE-COSO4, formula: "CoSO4·7H2O", name: "Cobalt sulfate heptahydrate", elements: [Co, S, O, H], domestic_status: partial}
+  - {id: PRE-CONO3, formula: "Co(NO3)2·6H2O", name: "Cobalt nitrate hexahydrate", elements: [Co, N, O, H], grade_required: "≥99.9%", domestic_status: not_assessed}
+  - {id: PRE-FENO3, formula: "Fe(NO3)3·9H2O", name: "Iron(III) nitrate nonahydrate", elements: [Fe, N, O, H], grade_required: "≥99.9%", domestic_status: not_assessed}
+  - {id: PRE-FE2O3, formula: Fe2O3, name: "Iron(III) oxide powder", elements: [Fe, O], grade_required: "≥99.9% for solid-state ferrites", domestic_status: not_assessed}
+  - {id: PRE-FE-METAL, formula: Fe, name: "High-purity iron (elemental)", elements: [Fe], grade_required: "≥4N for flux / CVT growth", domestic_status: not_assessed}
+  - {id: PRE-GA, formula: Ga, name: "Gallium metal", elements: [Ga], grade_required: "≥5N", domestic_status: needs_verification}
+  - {id: PRE-TE, formula: Te, name: "Tellurium", elements: [Te], grade_required: "≥5N", domestic_status: needs_verification}
+
+materials:
+  - {id: IMKG-MAT-000001, formula: SnO2, name: "Tin dioxide", query: '(SnO2 OR "tin dioxide")', family: "Wide-gap oxide / TCO", slice: sn,
+     notes: "Rutile is the ambient phase; DFT databases also list high-pressure and 2D polymorphs."}
+  - {id: IMKG-MAT-000002, formula: SnS2, name: "Tin disulfide", query: '(SnS2 OR "tin disulfide")', family: "Layered dichalcogenide", dimensionality: "2D / layered", slice: sn}
+  - {id: IMKG-MAT-000003, formula: SnSe, name: "Tin selenide", query: '(SnSe OR "tin selenide")', family: "Layered monochalcogenide", dimensionality: "2D / layered", slice: sn}
+  - {id: IMKG-MAT-000004, formula: SnS, name: "Tin monosulfide", query: '(SnS OR "tin monosulfide" OR "tin sulfide")', family: "Layered monochalcogenide", dimensionality: "2D / layered", slice: sn}
+  - {id: IMKG-MAT-000005, formula: NiO, name: "Nickel oxide", query: '(NiO OR "nickel oxide")', family: "Rock-salt oxide (antiferromagnet, p-type)", slice: nico}
+  - {id: IMKG-MAT-000006, formula: Co3O4, name: "Cobalt(II,III) oxide", query: '(Co3O4 OR "cobalt oxide")', family: "Spinel oxide", slice: nico}
+  - {id: IMKG-MAT-000007, formula: NiCo2O4, name: "Nickel cobaltite", query: '(NiCo2O4 OR "nickel cobaltite")', family: "Spinel oxide", slice: nico}
+  - {id: IMKG-MAT-000008, formula: NiFe2O4, name: "Nickel ferrite", query: '(NiFe2O4 OR "nickel ferrite")', family: "Inverse-spinel ferrite", slice: nico}
+  - {id: IMKG-MAT-000009, formula: CoFe2O4, name: "Cobalt ferrite", query: '(CoFe2O4 OR "cobalt ferrite")', family: "Spinel ferrite", slice: nico}
+  - {id: IMKG-MAT-000010, formula: Fe3GaTe2, name: "Fe3GaTe2", query: 'Fe3GaTe2', family: "2D van der Waals ferromagnet", dimensionality: "2D / layered", slice: frontier,
+     notes: "Research pathway: Ga and Te supply need verification before any domestic claim."}
+
+applications:
+  - {id: APP-GAS, name: "Gas sensors", domain: Sensing, query: '("gas sensor" OR "gas sensing")'}
+  - {id: APP-TCO, name: "Transparent conductors", domain: Optoelectronics, query: '("transparent conducting" OR "transparent conductive" OR "transparent electrode")'}
+  - {id: APP-PD, name: "Photodetectors", domain: Optoelectronics, query: '(photodetector OR photodetection)'}
+  - {id: APP-PV, name: "Solar cells", domain: Energy, query: '("solar cell" OR photovoltaic)'}
+  - {id: APP-TE, name: "Thermoelectrics", domain: Energy, query: 'thermoelectric'}
+  - {id: APP-LIB, name: "Battery electrodes", domain: Energy, query: '("lithium-ion" OR "lithium ion" OR "sodium-ion" OR anode)'}
+  - {id: APP-SC, name: "Supercapacitors", domain: Energy, query: '(supercapacitor OR pseudocapacitor)'}
+  - {id: APP-OER, name: "Electrocatalysis (OER)", domain: Energy, query: '"oxygen evolution"'}
+  - {id: APP-RS, name: "Resistive switching / memristors", domain: "Neuromorphic computing", query: '("resistive switching" OR memristor)'}
+  - {id: APP-MAG, name: "Spin-dependent / magnetic devices", domain: Spintronics, query: '(spintronic OR "spin Seebeck" OR "spin current" OR "magnetic tunnel")'}
+  - {id: APP-SKY, name: "Skyrmionics", domain: Spintronics, query: 'skyrmion'}
+
+edges:
+  # deposit -> mineral and mineral -> element come from geology.yaml; these are the process/application links.
+  - {src: el:Sn, rel: refined_into, dst: PRE-SN-METAL, slice: sn}
+  - {src: el:Sn, rel: refined_into, dst: PRE-SNCL4, slice: sn}
+  - {src: el:Sn, rel: refined_into, dst: PRE-SNCL2, slice: sn}
+  - {src: el:Sn, rel: refined_into, dst: PRE-SNO2-TARGET, slice: sn}
+  - {src: el:S, rel: refined_into, dst: PRE-THIOUREA, slice: sn}
+  - {src: el:Se, rel: refined_into, dst: PRE-SE, slice: sn}
+  - {src: el:Ni, rel: refined_into, dst: PRE-MHP, slice: nico}
+  - {src: el:Co, rel: refined_into, dst: PRE-MHP, slice: nico}
+  - {src: el:Ni, rel: refined_into, dst: PRE-NISO4, slice: nico}
+  - {src: el:Ni, rel: refined_into, dst: PRE-NINO3, slice: nico}
+  - {src: el:Co, rel: refined_into, dst: PRE-COSO4, slice: nico}
+  - {src: el:Co, rel: refined_into, dst: PRE-CONO3, slice: nico}
+  - {src: el:Fe, rel: refined_into, dst: PRE-FENO3, slice: nico}
+  - {src: el:Fe, rel: refined_into, dst: PRE-FE2O3, slice: nico}
+  - {src: el:Fe, rel: refined_into, dst: PRE-FE-METAL, slice: frontier}
+  - {src: el:Ga, rel: refined_into, dst: PRE-GA, slice: frontier}
+  - {src: el:Te, rel: refined_into, dst: PRE-TE, slice: frontier}
+
+  - {src: PRE-SNCL4, rel: forms, dst: IMKG-MAT-000001, slice: sn, note: "sol-gel, spray pyrolysis, CVD"}
+  - {src: PRE-SNCL2, rel: forms, dst: IMKG-MAT-000001, slice: sn, note: "hydrothermal, sol-gel"}
+  - {src: PRE-SNO2-TARGET, rel: forms, dst: IMKG-MAT-000001, slice: sn, note: "RF sputtering, PLD"}
+  - {src: PRE-SN-METAL, rel: forms, dst: IMKG-MAT-000001, slice: sn, note: "reactive sputtering, thermal oxidation"}
+  - {src: PRE-SNCL4, rel: forms, dst: IMKG-MAT-000002, slice: sn, note: "hydrothermal, CVD"}
+  - {src: PRE-SNCL2, rel: forms, dst: IMKG-MAT-000004, slice: sn, note: "chemical bath, spray pyrolysis"}
+  - {src: PRE-THIOUREA, rel: forms, dst: IMKG-MAT-000002, slice: sn}
+  - {src: PRE-THIOUREA, rel: forms, dst: IMKG-MAT-000004, slice: sn}
+  - {src: PRE-SN-METAL, rel: forms, dst: IMKG-MAT-000003, slice: sn, note: "Bridgman / melt growth of single crystals"}
+  - {src: PRE-SE, rel: forms, dst: IMKG-MAT-000003, slice: sn}
+  - {src: PRE-SN-METAL, rel: forms, dst: IMKG-MAT-000004, slice: sn, note: "vapour transport, evaporation"}
+
+  - {src: PRE-NINO3, rel: forms, dst: IMKG-MAT-000005, slice: nico, note: "sol-gel, spray pyrolysis"}
+  - {src: PRE-NISO4, rel: forms, dst: IMKG-MAT-000005, slice: nico, note: "precipitation + calcination"}
+  - {src: PRE-CONO3, rel: forms, dst: IMKG-MAT-000006, slice: nico}
+  - {src: PRE-COSO4, rel: forms, dst: IMKG-MAT-000006, slice: nico}
+  - {src: PRE-NINO3, rel: forms, dst: IMKG-MAT-000007, slice: nico, note: "hydrothermal, co-precipitation"}
+  - {src: PRE-CONO3, rel: forms, dst: IMKG-MAT-000007, slice: nico}
+  - {src: PRE-NISO4, rel: forms, dst: IMKG-MAT-000007, slice: nico}
+  - {src: PRE-NINO3, rel: forms, dst: IMKG-MAT-000008, slice: nico, note: "sol-gel auto-combustion"}
+  - {src: PRE-FENO3, rel: forms, dst: IMKG-MAT-000008, slice: nico}
+  - {src: PRE-FE2O3, rel: forms, dst: IMKG-MAT-000008, slice: nico, note: "solid-state reaction"}
+  - {src: PRE-CONO3, rel: forms, dst: IMKG-MAT-000009, slice: nico}
+  - {src: PRE-FENO3, rel: forms, dst: IMKG-MAT-000009, slice: nico}
+  - {src: PRE-FE2O3, rel: forms, dst: IMKG-MAT-000009, slice: nico, note: "solid-state reaction"}
+  - {src: PRE-FE-METAL, rel: forms, dst: IMKG-MAT-000010, slice: frontier, note: "flux / chemical vapour transport"}
+  - {src: PRE-GA, rel: forms, dst: IMKG-MAT-000010, slice: frontier}
+  - {src: PRE-TE, rel: forms, dst: IMKG-MAT-000010, slice: frontier}
+
+  - {src: IMKG-MAT-000001, rel: used_in, dst: APP-GAS, slice: sn}
+  - {src: IMKG-MAT-000001, rel: used_in, dst: APP-TCO, slice: sn}
+  - {src: IMKG-MAT-000001, rel: used_in, dst: APP-PV, slice: sn}
+  - {src: IMKG-MAT-000001, rel: used_in, dst: APP-LIB, slice: sn}
+  - {src: IMKG-MAT-000002, rel: used_in, dst: APP-PD, slice: sn}
+  - {src: IMKG-MAT-000002, rel: used_in, dst: APP-LIB, slice: sn}
+  - {src: IMKG-MAT-000003, rel: used_in, dst: APP-TE, slice: sn}
+  - {src: IMKG-MAT-000003, rel: used_in, dst: APP-PD, slice: sn}
+  - {src: IMKG-MAT-000004, rel: used_in, dst: APP-PV, slice: sn}
+  - {src: IMKG-MAT-000004, rel: used_in, dst: APP-PD, slice: sn}
+  - {src: IMKG-MAT-000005, rel: used_in, dst: APP-RS, slice: nico}
+  - {src: IMKG-MAT-000005, rel: used_in, dst: APP-PV, slice: nico, note: "hole-transport layer"}
+  - {src: IMKG-MAT-000005, rel: used_in, dst: APP-GAS, slice: nico}
+  - {src: IMKG-MAT-000005, rel: used_in, dst: APP-MAG, slice: nico, note: "antiferromagnetic spintronics"}
+  - {src: IMKG-MAT-000006, rel: used_in, dst: APP-GAS, slice: nico}
+  - {src: IMKG-MAT-000006, rel: used_in, dst: APP-LIB, slice: nico}
+  - {src: IMKG-MAT-000006, rel: used_in, dst: APP-OER, slice: nico}
+  - {src: IMKG-MAT-000006, rel: used_in, dst: APP-SC, slice: nico}
+  - {src: IMKG-MAT-000007, rel: used_in, dst: APP-SC, slice: nico}
+  - {src: IMKG-MAT-000007, rel: used_in, dst: APP-OER, slice: nico}
+  - {src: IMKG-MAT-000007, rel: used_in, dst: APP-LIB, slice: nico}
+  - {src: IMKG-MAT-000008, rel: used_in, dst: APP-MAG, slice: nico}
+  - {src: IMKG-MAT-000008, rel: used_in, dst: APP-OER, slice: nico}
+  - {src: IMKG-MAT-000008, rel: used_in, dst: APP-GAS, slice: nico}
+  - {src: IMKG-MAT-000009, rel: used_in, dst: APP-MAG, slice: nico}
+  - {src: IMKG-MAT-000009, rel: used_in, dst: APP-OER, slice: nico}
+  - {src: IMKG-MAT-000010, rel: used_in, dst: APP-SKY, slice: frontier}
+  - {src: IMKG-MAT-000010, rel: used_in, dst: APP-MAG, slice: frontier}
+
+research_topics:
+  # Global research-trend watchlist (OpenAlex). Two calls per topic: per-year counts worldwide and for Indonesia.
+  - {key: T-2DMAG, label: "2D magnetic materials", domain: Spintronics, query: '("2D magnet" OR "two-dimensional magnet" OR "van der Waals magnet" OR "2D ferromagnet")'}
+  - {key: T-SKY, label: Skyrmionics, domain: Spintronics, query: 'skyrmion'}
+  - {key: T-SOT, label: "Spin-orbit torque", domain: Spintronics, query: '"spin-orbit torque"'}
+  - {key: T-NEURO, label: "Neuromorphic computing", domain: "Neuromorphic computing", query: 'neuromorphic'}
+  - {key: T-PHOT, label: "Integrated photonics", domain: Photonics, query: '("integrated photonics" OR "photonic integrated circuit")'}
+  - {key: T-TOPO, label: "Topological materials", domain: "Quantum materials", query: '("topological insulator" OR "topological semimetal" OR "Weyl semimetal")'}
+  - {key: T-QSENS, label: "Quantum sensing", domain: "Quantum materials", query: '("quantum sensing" OR "quantum sensor")'}
+  - {key: T-HPAL, label: "Laterite HPAL processing", domain: Processing, query: '("high pressure acid leaching" OR HPAL) AND laterite'}
+  - {key: T-FERRITE, label: "Spinel ferrites", domain: "Magnetic materials", query: '"spinel ferrite"'}
+  - {key: T-SNSEN, label: "SnO2 gas sensing", domain: Sensing, query: 'SnO2 AND ("gas sensor" OR "gas sensing")'}
